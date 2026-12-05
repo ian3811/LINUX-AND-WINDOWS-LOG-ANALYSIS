@@ -152,3 +152,14 @@ As you can see on the screenshot above, event ID 1 has a lot of different fields
 Since almost any attack works on the endpoint level and requires at least some process to be launched to breach the system or exfiltrate the data from it, process monitoring is the most important log source for any SOC team. 
 
  Sysmon can provide much more than just process creation events. It can log file and registry changes, network connections, DNS queries, and many other crucial events. Furthermore, you can configure what to log and what to skip, unlike with the default logs
+
+## Event id
+
+**11 / 13** (File Create / Registry Value Set) = Detect files dropped by malware or its changes to the registry (e.g. for persistence) 
+
+**3 / 22** (Network Connection / DNS Query)  = Detect traffic from untrusted processes or to known malicious destinations
+
+**15** = captures the URL (HostUrl / ReferrerUrl) where a suspicious payload was downloaded from
+
+
+ 
