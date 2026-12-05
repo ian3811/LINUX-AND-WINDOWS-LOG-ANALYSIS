@@ -128,3 +128,27 @@ These are legitimate Windows tools that attackers often abuse for stealthy malic
 | **installutil.exe** | `C:\Windows\Microsoft.NET\Framework\v4.0.30319\installutil.exe` | Run code during .NET assembly install   |
 | **schtasks.exe**    | `C:\Windows\System32\schtasks.exe`                  | Create scheduled tasks for persistence                   |
 
+## Sysmon vs Security Log
+
+Sysmon is a free tool from the Microsoft Sysinternals suite that became a de facto standard for advanced monitoring in addition to the default system logs. For this task, we'll jump right into analyzing Sysmon logs but you can learn more about this great tool in another TryHackMe room.
+
+So, if I were to choose between enabling the basic, noisy 4688 event ID or spending some time installing Sysmon to receive more powerful and flexible logs, I would proceed with Sysmon, and you are encouraged to do the same! Once installed, Sysmon logs are found in Event Viewer under Applications & Services -> Microsoft -> Windows -> Sysmon -> Operational.
+
+
+<img width="1893" height="654" alt="image" src="https://github.com/user-attachments/assets/6382e024-bfcc-4a87-8e8d-592263ecfae8" />
+
+## **Sysmon Event ID 1 in Action**
+
+As you can see on the screenshot above, event ID 1 has a lot of different fields, the most important of which can be grouped as:
+
+**Process Info**: Context of the launched process, including its PID, path (image), and command line
+ 
+**Parent Info**: Context of the parent process, very useful to build a process tree or an attack chain
+
+**Binary Info**: Process hash, signature, and PE metadata. You will need it for more advanced rooms
+
+**User Context**: A user running the process and, most importantly, Logon ID - same as in the Security logs
+
+Since almost any attack works on the endpoint level and requires at least some process to be launched to breach the system or exfiltrate the data from it, process monitoring is the most important log source for any SOC team. 
+
+ Sysmon can provide much more than just process creation events. It can log file and registry changes, network connections, DNS queries, and many other crucial events. Furthermore, you can configure what to log and what to skip, unlike with the default logs
