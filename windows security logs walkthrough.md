@@ -178,9 +178,17 @@ Most Linux logs are located in the /var/log folder,
 
 ou will see thousands of events when reading the syslog file on the attached VM, but only a few are useful for SOC. That's why you must filter logs and narrow down your search as much as possible. For example, you can use the "grep" command to filter for the "CRON" keyword and see only the cronjob logs:
 
-**NOTE** using grep -i plus command makes the search case-sensitive and detailed 
+**NOTE** using grep -i  makes the search case-sensitive and detailed so that it ignores letter casing hence (Matches warning, Warning, WARNING, etc.)
+**NOTE** using grep -E  to match multiple terms (|): e.g  grep -E "failed|denied|invalid" /var/log/auth.log (Matches any line containing failed, denied, or invalid.)
 
 <img width="1920" height="892" alt="cron" src="https://github.com/user-attachments/assets/066a5295-2660-4901-bbb3-22d53d361cf6" />
+
+## Authentication Logs
+
+The first and often the most useful log file you want to monitor is /var/log/auth.log
+
+<img width="1138" height="253" alt="678ecc92c80aa206339f0f23-1755091674006" src="https://github.com/user-attachments/assets/b8e8c80d-feaa-4d1a-bf7c-4e13ae18c806" />
+
 
 
 
