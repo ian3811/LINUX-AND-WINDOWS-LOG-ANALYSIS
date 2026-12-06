@@ -172,4 +172,16 @@ Although process creation events provide enough context to detect common breach 
 ## LAB 4: Linux Logging for SOC
 
 Most Linux logs are located in the /var/log folder,
+
+<img width="1920" height="892" alt="var logs" src="https://github.com/user-attachments/assets/e7c24971-6bd4-49e0-b87d-d315c04b242f" />
+
+
+ou will see thousands of events when reading the syslog file on the attached VM, but only a few are useful for SOC. That's why you must filter logs and narrow down your search as much as possible. For example, you can use the "grep" command to filter for the "CRON" keyword and see only the cronjob logs:
+
+**NOTE** using grep -i plus command makes the search case-sensitive and detailed 
+
+<img width="1920" height="892" alt="cron" src="https://github.com/user-attachments/assets/066a5295-2660-4901-bbb3-22d53d361cf6" />
+
+
+
  
