@@ -1,4 +1,4 @@
-## Task 1: **Understanding Event IDs in Security Logs:**
+## LAB 1: **Understanding Event IDs in Security Logs:**
 Some common **Event IDs** in **Windows Security Logs** that you will encounter include:
 - **Event ID 4624**: Successful Logon.
 - **Event ID 4625**: Failed Logon.
@@ -41,7 +41,7 @@ Some common **Event IDs** in **Windows Security Logs** that you will encounter i
    - Source Network Address
    - <img width="1920" height="892" alt="event viewer" src="https://github.com/user-attachments/assets/1abe7754-5ca7-4282-b9fa-ad1c143ff774" />
 
-   # Task 2: Log Analysis Basics: Windows PowerShell Logs
+   # LAB 2: Log Analysis Basics: Windows PowerShell Logs
    how to explore and analyze PowerShell logs to detect suspicious or malicious PowerShell commands that could indicate an attack or compromise.
 ### **Requirements:**
 - **System:** Windows 10/11 or Windows Server 2019/2022
@@ -128,7 +128,7 @@ These are legitimate Windows tools that attackers often abuse for stealthy malic
 | **installutil.exe** | `C:\Windows\Microsoft.NET\Framework\v4.0.30319\installutil.exe` | Run code during .NET assembly install   |
 | **schtasks.exe**    | `C:\Windows\System32\schtasks.exe`                  | Create scheduled tasks for persistence                   |
 
-## Sysmon vs Security Log
+## LAB 3 :Sysmon vs Security Log
 
 Sysmon is a free tool from the Microsoft Sysinternals suite that became a de facto standard for advanced monitoring in addition to the default system logs. For this task, we'll jump right into analyzing Sysmon logs but you can learn more about this great tool in another TryHackMe room.
 
@@ -161,5 +161,15 @@ Since almost any attack works on the endpoint level and requires at least some p
 
 **15** = captures the URL (HostUrl / ReferrerUrl) where a suspicious payload was downloaded from
 
+<img width="1430" height="320" alt="678ecc92c80aa206339f0f23-1747598427278" src="https://github.com/user-attachments/assets/3c419b8d-26b9-41c7-819f-1984cab1101a" />
 
+Take a look at the screenshot above - although every event ID has its own purpose, the fields highlighted in orange follow the same structure. Also, note that some critical fields, like Logon ID or parent process info, are missing. The logic here is that you use the ProcessId field to find the corresponding event ID 1 (Process Creation) and get the full context there.
+
+## **Usage of Sysmon Events**
+
+Although process creation events provide enough context to detect common breach scenarios, additional logs can be vital to reconstruct the full attack chain and ensure nothing is missed. For example, you need network logs to identify where the data was exfiltrated to, and registry change logs to check which system configuration was modified by threat actors.
+
+## LAB 4: Linux Logging for SOC
+
+Most Linux logs are located in the /var/log folder,
  
