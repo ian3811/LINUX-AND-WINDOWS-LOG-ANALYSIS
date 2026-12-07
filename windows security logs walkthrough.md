@@ -190,6 +190,17 @@ The first and often the most useful log file you want to monitor is /var/log/aut
 <img width="1138" height="253" alt="678ecc92c80aa206339f0f23-1755091674006" src="https://github.com/user-attachments/assets/b8e8c80d-feaa-4d1a-bf7c-4e13ae18c806" />
 
 
+Example of two failed and one successful SSH logins:
+<img width="1764" height="241" alt="Screenshot 2026-12-06 183229" src="https://github.com/user-attachments/assets/dd24a9a0-7c5d-40be-a6ef-1ac2f60c0f5f" />
+
+You can also use the same log file to detect user management events. This is easy if you know basic Linux commands: If useradd is a command to add new users, just look for a "useradd" keyword to see user creation events! Below is an example of what you can see in the logs: password change, user deletion, and then privileged user creation.
+
+<img width="1761" height="293" alt="Screenshot 2026-12-06 184053" src="https://github.com/user-attachments/assets/880425e1-c4a8-47e9-8a01-6c61c9825ab5" />
+
+Lastly, depending on system configuration and installed packages, you may encounter interesting or unexpected events. For example, you may find commands launched with sudo, which can help track malicious actions. In the example below, the "ubuntu" user used sudo to stop EDR, read firewall state, and finally access root via "sudo su":
+
+<img width="1767" height="207" alt="Screenshot 2026-12-06 184227" src="https://github.com/user-attachments/assets/392bc651-5ed5-49d8-8b1c-f5da4f3e03c7" />
+
 
 
  
